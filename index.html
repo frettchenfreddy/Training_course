@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mijn Moestuin – Eetbare Tuinkalender</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f1eb;
+      color: #2d2d2d;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #4a7c3f, #6aab5c);
+      color: #fff;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.4rem; letter-spacing: 1px; }
+    header p  { margin-top: .4rem; font-size: 1.1rem; opacity: .9; }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      background: #3a6132;
+      flex-wrap: wrap;
+      padding: .6rem 1rem;
+    }
+    nav a {
+      color: #c8e6c0;
+      text-decoration: none;
+      font-weight: 600;
+      padding: .3rem .8rem;
+      border-radius: 4px;
+      transition: background .2s;
+    }
+    nav a:hover { background: #4a7c3f; color: #fff; }
+
+    /* ── Sections ── */
+    section {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 1rem;
+    }
+    section h2 {
+      font-size: 1.7rem;
+      color: #3a6132;
+      border-left: 5px solid #6aab5c;
+      padding-left: .7rem;
+      margin-bottom: 1.4rem;
+    }
+
+    /* ── Month Tabs ── */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-bottom: 1.2rem;
+    }
+    .tab-bar button {
+      background: #dce8d8;
+      border: none;
+      border-radius: 20px;
+      padding: .4rem .9rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: #3a6132;
+      transition: background .2s;
+    }
+    .tab-bar button.active,
+    .tab-bar button:hover {
+      background: #4a7c3f;
+      color: #fff;
+    }
+
+    /* ── Calendar Card ── */
+    .month-card {
+      display: none;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+      padding: 1.5rem;
+    }
+    .month-card.visible { display: block; }
+    .month-card h3 {
+      font-size: 1.3rem;
+      color: #4a7c3f;
+      margin-bottom: 1rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+
+    .card-box {
+      background: #f0f7ee;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+    }
+    .card-box h4 {
+      font-size: 1rem;
+      color: #3a6132;
+      margin-bottom: .5rem;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .card-box ul { padding-left: 1.2rem; }
+    .card-box li { margin-bottom: .3rem; line-height: 1.5; }
+
+    /* ── Tips & Tricks ── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+    .tip-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.07);
+      border-top: 4px solid #6aab5c;
+    }
+    .tip-card h4 { color: #3a6132; margin-bottom: .5rem; font-size: 1rem; }
+    .tip-card p  { font-size: .93rem; line-height: 1.6; }
+
+    /* ── Footer ── */
+    footer {
+      background: #3a6132;
+      color: #c8e6c0;
+      text-align: center;
+      padding: 1.2rem;
+      margin-top: 3rem;
+      font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Mijn Moestuin</h1>
+  <p>Alles over zaaien, kweken en oogsten van eetbare gewassen</p>
+</header>
+
+<nav>
+  <a href="#kalender">Zaaikalender</a>
+  <a href="#taken">Taken per maand</a>
+  <a href="#tips">Tips &amp; Trucs</a>
+</nav>
+
+<!-- ZAAIKALENDER -->
+<section id="kalender">
+  <h2>Zaaikalender</h2>
+
+  <div class="tab-bar" id="tabs">
+    <button data-month="0">Jan</button>
+    <button data-month="1">Feb</button>
+    <button data-month="2">Mrt</button>
+    <button data-month="3">Apr</button>
+    <button data-month="4">Mei</button>
+    <button data-month="5">Jun</button>
+    <button data-month="6">Jul</button>
+    <button data-month="7">Aug</button>
+    <button data-month="8">Sep</button>
+    <button data-month="9">Okt</button>
+    <button data-month="10">Nov</button>
+    <button data-month="11">Dec</button>
+  </div>
+
+  <!-- January -->
+  <div class="month-card" data-card="0">
+    <h3>Januari – Plannen &amp; Voorbereiden</h3>
+    <div class="card-grid">
+      <div class="card-box">
+        <h4>Zaaien (binnen)</h4>
+        <ul>
+          <li>Chili &amp; paprika (vroeg starten)</li>
+          <li>Selderij (vroeg)</li>
+          <li>Aubergine (zuidelijk gericht venster)</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>Taken</h4>
+        <ul>
+          <li>Zaadkatalogussen doorlopen</li>
+          <li>Tuinplan tekenen op papier</li>
+          <li>Gereedschap reinigen en slijpen</li>
+          <li>Compost omzetten</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- February -->
+  <div class="month-card" data-card="1">
+    <h3>Februari – Vroeg beginnen</h3>
+    <div class="card-grid">
+      <div class="card-box">
+        <h4>Zaaien (binnen/kas)</h4>
+        <ul>
+          <li>Tomaten (zaai op vensterbank)</li>
+          <li>Paprika &amp; chili</li>
+          <li>Prei (vroeg ras)</li>
+          <li>Knolselderij</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>Taken</h4>
+        <ul>
+          <li>Zaden bestellen / kopen</li>
+          <li>Zaaigrond en potten gereedmaken</li>
+          <li>Aardappelen te licht leggen (voorkiemen)</li>
+          <li>Beschermde bedden opruimen</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- March -->
+  <div class="month-card" data-card="2">
+    <h3>Maart – De tuin ontwaakt</h3>
+    <div class="card-grid">
+      <div class="card-box">
+        <h4>Zaaien (binnen/kas)</h4>
+        <ul>
+          <li>Courgette &amp; komkommer</li>
+          <li>Broccoli &amp; bloemkool</li>
+          <li>Sla (koude kas)</li>
+          <li>Bietjes (koude bak)</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>Zaaien (buiten, koud)</h4>
+        <ul>
+          <li>Wortelen (vroeg ras, afdekken)</li>
+          <li>Spinazie</li>
+          <li>Radijs</li>
+          <li>Veldsla</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- April -->
+  <div class="month-card" data-card="3">
+    <h3>April – Volle gang</h3>
+    <div class="card-grid">
+      <div class="card-box">
+        <h4>Zaaien (buiten)</h4>
+        <ul>
+          <li>Erwten &amp; tuinbonen</li>
+          <li>Sla (diverse rassen)</li>
+          <li>Bietjes &amp; wortelen</li>
+          <li>Dille, koriander, peterselie</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>Uitplanten</h4>
+        <ul>
+          <li>Broccoli &amp; kool (na last frost)</li>
+          <li>Sla-planten</li>
+          <li>Prei-planten</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- May -->
+  <div class="month-card" data-card="4">
+    <h3>Mei – Drukste maand</h3>
+    <div class="card-grid">
+      <div class="card-box">
+        <h4>Zaaien &amp; uitplanten (buiten)</h4>
+        <ul>
+          <li>Tomaten, paprika, courgette uitplanten (na 15 mei)</li>
+          <li>Bonen (stok- &amp; stamslabonen)</li>
+          <li>Zoete mais</li>
+          <li>Komkommer (buiten, warm plekje)</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>Taken</h4>
+        <ul>
+          <li>Bedden wieden en mulchen</li>
+          <li>Tomaten opsnoeren en uitzijden</li>
+          <li>Watergeven intensiveren</li>
+          <li>Aardappelen poten</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- June -->
+  <div class="month-card" data-card="5">
+    <h3>Juni – Eerste oogsten</h3>
+    <div class="card-grid">
+      <div class="card-box">
+        <h4>Nazaai</h4>
+        <ul>
+          <li>Sla (opvolging)</li>
+          <li>Radijs &amp; bietjes</li>
+          <li>Boerenkool (voor herfst/winter)</li>
+          <li>Venkel</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>Oogsten</h4>
+        <ul>
+          <li>Sla, radijs, spinazie</li>
+          <li>Erwten &amp; tuinbonen</li>
+          <li>Courgette (klein oogsten = meer productie)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- July -->
+  <div class="month-card" data-card="6">
+    <h3>Juli – Zomerpiek</h3>
+    <div class="card-grid">
+      <div class="card-box">
+        <h4>Nazaai</h4>
+        <ul>
+          <li>Sla (herfstrassen)</li>
+          <li>Chinese kool</li>
+          <li>Radijs</li>
+          <li>Wortelen (herfstoogst)</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>Oogsten &amp; taken</h4>
+        <ul>
+          <li>Tomaten, komkommer, courgette dagelijks controleren</li>
+          <li>Aardappelen aanaarden</li>
+          <li>Kruidenazijn &amp; pesto maken van overschot</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- August -->
+  <div class="month-card" data-card="7">
+    <h3>Augustus – Oogst &amp; bewaren</h3>
+    <div class="card-grid">
+      <div class="card-box">
+        <h4>Nazaai voor herfst</h4>
+        <ul>
+          <li>Spinazie</li>
+          <li>Veldsla</li>
+          <li>Winterpostelein</li>
+          <li>Rucola</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>Oogsten &amp; bewaren</h4>
+        <ul>
+          <li>Aardappelen rooien</li>
+          <li>Uien &amp; knoflook drogen</li>
+          <li>Tomaten inmaken/invriezen</li>
+          <li>Bonen drogen voor zaad</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- September -->
+  <div class="month-card" data-card="8">
+    <h3>September – Herfstvoorbereiding</h3>
+    <div class="card-grid">
+      <div class="card-box">
+        <h4>Nog zaaien</h4>
+        <ul>
+          <li>Knoflook poten (herfstteelt)</li>
+          <li>Spinazie &amp; veldsla</li>
+          <li>Breedblad peterselie</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>Taken</h4>
+        <ul>
+          <li>Bedden leegmaken en bemesten</li>
+          <li>Groenbemester zaaien (rogge, klaver)</li>
+          <li>Compost toevoegen aan bedden</li>
+          <li>Eerste vorst verwacht? Tomaten oogsten!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- October -->
+  <div class="month-card" data-card="9">
+    <h3>Oktober – Winterklaar maken</h3>
+    <div class="card-grid">
+      <div class="card-box">
+        <h4>Poten</h4>
+        <ul>
+          <li>Knoflook (voor lente-oogst)</li>
+          <li>Winterui</li>
+          <li>Breedbladige peterselie (afdekken)</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>Taken</h4>
+        <ul>
+          <li>Laatste oogst tomaten, paprika, chili</li>
+          <li>Leidingen en druppelslangen opruimen</li>
+          <li>Gereedschap reinigen en insmeren</li>
+          <li>Compostbak vullen met plantenresten</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- November -->
+  <div class="month-card" data-card="10">
+    <h3>November – Rust &amp; Reflectie</h3>
+    <div class="card-grid">
+      <div class="card-box">
+        <h4>Oogst (overwintering)</h4>
+        <ul>
+          <li>Boerenkool &amp; spruitjes (na vorst = zoeter)</li>
+          <li>Knolselderij</li>
+          <li>Pastinaak &amp; wortelselderij</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>Taken</h4>
+        <ul>
+          <li>Tuinplan evalueren: wat werkte?</li>
+          <li>Zaden opslaan, labelen en bewaren</li>
+          <li>Mulch aanbrengen op lege bedden</li>
+          <li>Kas opruimen en ontsmetten</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- December -->
+  <div class="month-card" data-card="11">
+    <h3>December – Winterrust</h3>
+    <div class="card-grid">
+      <div class="card-box">
+        <h4>Oogst</h4>
+        <ul>
+          <li>Boerenkool &amp; spruitjes</li>
+          <li>Winterpostelein (onder vliesdoek)</li>
+          <li>Prei</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h4>Taken</h4>
+        <ul>
+          <li>Zaadbestellingen voor volgend jaar plaatsen</li>
+          <li>Tuinboeken bijhouden / lezen</li>
+          <li>Potgrond &amp; benodigdheden inslaan</li>
+          <li>Genieten van de rust!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TAKENOVERZICHT -->
+<section id="taken">
+  <h2>Takenoverzicht per seizoen</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <h4>Lente (mrt – mei)</h4>
+      <p>Bedden omspiten en bemesten. Vroege zaaiers binnen starten. Na laatste nachtvorst alles uitplanten. Wieden voor onkruid wortel schiet. Druppelirrigatie installeren.</p>
+    </div>
+    <div class="tip-card">
+      <h4>Zomer (jun – aug)</h4>
+      <p>Dagelijks watergeven bij droogte. Tomaten uitzijden en opsnoeren. Courgette klein oogsten. Mulch aanbrengen om vocht te bewaren. Nazaai voor herfstoogst plannen.</p>
+    </div>
+    <div class="tip-card">
+      <h4>Herfst (sep – nov)</h4>
+      <p>Bedden leegmaken en composteren. Groenbemester inzaaien. Knoflook poten. Winterharde gewassen afdekken met vliesdoek. Gereedschap schoonmaken en onderhouden.</p>
+    </div>
+    <div class="tip-card">
+      <h4>Winter (dec – feb)</h4>
+      <p>Tuinplan voor volgend seizoen tekenen. Zaadcatalogi bestuderen en bestellen. Aardappelen te licht leggen. Gereedschap slijpen. Compost omzetten.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS & TRUCS -->
+<section id="tips">
+  <h2>Tips &amp; Trucs</h2>
+  <div class="tips-grid">
+
+    <div class="tip-card">
+      <h4>Vruchtwisseling</h4>
+      <p>Zet nooit dezelfde plantengroep twee jaar achter elkaar op dezelfde plek. Wissel: koolgewassen → wortelgewassen → vlinderbloemigen → bladgroenten. Dit voorkomt ziekten en uitputting van de grond.</p>
+    </div>
+
+    <div class="tip-card">
+      <h4>Mulchen bespaart water</h4>
+      <p>Dek de grond rondom planten af met stro, houtsnippers of grasmaaisel. Mulch houdt vocht vast, remt onkruid en verbetert de bodemstructuur. Ideale dikte: 5–8 cm.</p>
+    </div>
+
+    <div class="tip-card">
+      <h4>Compost is goud</h4>
+      <p>Voeg elk seizoen 5–10 cm rijpe compost toe aan je bedden. Compost verbetert zowel zware kleigrond als lichte zandgrond. Gebruik keukenresten, plantenresten en karton.</p>
+    </div>
+
+    <div class="tip-card">
+      <h4>Combinatieteelt</h4>
+      <p>Plant tomaten naast basilicum (plagen weren), wortelen naast ui (wortelfly weren), en sla onder hogere gewassen voor schaduw. Goede combinaties verhogen de opbrengst.</p>
+    </div>
+
+    <div class="tip-card">
+      <h4>Tomaten uitzijden</h4>
+      <p>Verwijder wekelijks de okselscheuten (zij-lopers) bij tomaten om energie naar de vruchten te sturen. Breek ze weg als ze klein zijn. Gebruik één of twee hoofdstengels per plant.</p>
+    </div>
+
+    <div class="tip-card">
+      <h4>Courgette: klein oogsten</h4>
+      <p>Oogst courgettes bij 15–20 cm. Grote courgettes remmen de plant af. Klein oogsten = meer en smaakvoller vruchten gedurende het hele seizoen.</p>
+    </div>
+
+    <div class="tip-card">
+      <h4>Zaden bewaren</h4>
+      <p>Bewaar zaden droog, donker en koel (bijv. in een glazen pot in de koelkast). Label altijd met naam én jaar. De meeste zaden blijven 3–5 jaar kiemkrachtig.</p>
+    </div>
+
+    <div class="tip-card">
+      <h4>Watergeven: wanneer?</h4>
+      <p>Water 's ochtends vroeg of 's avonds laat, nooit in volle zon. Water op de grond, niet over het blad (voorkomt schimmel). Diep en minder frequent wateren geeft diepere wortels.</p>
+    </div>
+
+    <div class="tip-card">
+      <h4>Aardappelen voorkiemen</h4>
+      <p>Leg pootaardappelen in februari in licht op een koele maar vorstvrije plek. Na 4–6 weken zijn er stevige, korte kiemen gevormd. Dit geeft 2–3 weken vroeger oogst.</p>
+    </div>
+
+    <div class="tip-card">
+      <h4>Slakken weren (zonder gif)</h4>
+      <p>Strooi koffiegrond of fijn grind rondom kwetsbare planten. Plaats biervallen 's avonds. Handmatig verzamelen bij dauw of regen geeft ook goed resultaat.</p>
+    </div>
+
+    <div class="tip-card">
+      <h4>Eigen zaad opkweken</h4>
+      <p>Laat een paar planten van wortelen, sla of courgette volledig uitbloeien en zaad vormen. Bewaar het zaad en je bespaart geld én kweekt rassen die aan jouw tuin zijn aangepast.</p>
+    </div>
+
+    <div class="tip-card">
+      <h4>Groenbemester in de herfst</h4>
+      <p>Zaai na de oogst phacelia, rogge of witte klaver in. Ze beschermen de bodem tegen uitspoeling, voorkomen onkruid en verrijken de grond met stikstof als je ze inwerkt.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>Mijn Moestuin &copy; 2026 – Genieten van eigen groenten, van zaaien tot oogsten.</p>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('#tabs button');
+  const cards = document.querySelectorAll('.month-card');
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const month = btn.dataset.month;
+      tabs.forEach(b => b.classList.remove('active'));
+      cards.forEach(c => c.classList.remove('visible'));
+      btn.classList.add('active');
+      document.querySelector(`.month-card[data-card="${month}"]`).classList.add('visible');
+    });
+  });
+
+  // Auto-open current month on page load
+  const currentMonth = new Date().getMonth();
+  tabs[currentMonth].click();
+</script>
+
+</body>
+</html>
